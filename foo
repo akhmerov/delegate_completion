@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# foo - A wrapper command that delegates execution to arbitrary subcommands
+# This is a prototype that simply passes all arguments to the subcommand
+
+if [ $# -eq 0 ]; then
+    echo "Usage: foo <subcommand> [args...]"
+    echo "Example: foo git status"
+    exit 1
+fi
+
+# Execute the subcommand with all arguments
+exec "$@"

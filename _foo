@@ -1,0 +1,27 @@
+#compdef foo
+# Zsh completion script for foo wrapper command
+# This delegates completion to the appropriate subcommand
+
+_foo() {
+    local curcontext="$curcontext" state line
+    typeset -A opt_args
+    
+    # If we're on the first argument, complete with available commands
+    if (( CURRENT == 2 )); then
+        _command_names -e
+        return 0
+    fi
+    
+    # We're completing arguments for the subcommand
+    # Shift words to make it look like we're completing the subcommand directly
+    shift words
+    (( CURRENT-- ))
+    
+    # Use _normal to invoke the standard completion for the subcommand
+    # This will automatically use the appropriate completion function for the command
+    _normal
+    
+    return 0
+}
+
+_foo "$@"
